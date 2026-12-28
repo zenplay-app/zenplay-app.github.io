@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZENPLAY, pemutar video untuk Windows dan Linux</title>
+<meta name="description" content="Pemutar video yang ringan dan bersih untuk Windows dan Linux. Menerjemahkan subtitle Inggris ke Indonesia tanpa internet. Gratis, tanpa iklan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZENPLAY">
+<meta property="og:description" content="Pemutar video ringan yang bisa menerjemahkan subtitle ke Indonesia tanpa internet. Gratis, tanpa iklan.">
+<meta property="og:url" content="https://zenplay-app.github.io/">
+<meta property="og:image" content="https://zenplay-app.github.io/gambar/bagikan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121030">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://zenplay-app.github.io/">
+<script>document.documentElement.classList.add("js")</script>
+<style>:root{color-scheme:dark;--malam:#100e2b;--dalam:#0a0920;--teks:#f6f4fe;--pudar:#bfbae2;--garis:#ffffff24;--ungu:#aeabff;--lila:#cfcbff;--persik:#ffc9a3;--tinta:#1a1640;--tepi:max(clamp(16px,4.4vw,64px),env(safe-area-inset-left),env(safe-area-inset-right));--jeda:clamp(4.5rem,9vw,8.5rem);--halus:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(16px,.3vw + 13px,22px);scroll-behavior:smooth;scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--malam);color:var(--teks);font:1rem/1.6 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,sans-serif;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(2.9rem,min(8.6vw,15.5svh),8.4rem);font-weight:700;line-height:.94;letter-spacing:-.045em}
+h2{font-size:clamp(2.1rem,5.2vw,4.2rem);font-weight:680;line-height:1.02;letter-spacing:-.034em}
+h3{font-size:1.4rem;font-weight:660;line-height:1.2;letter-spacing:-.016em}
+p{margin:0;max-width:60ch;text-wrap:pretty}a{color:var(--ungu)}img{display:block;width:100%;height:auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--persik);outline-offset:3px;border-radius:10px}
+kbd,code{font:.86em/1.4 "Cascadia Mono",Consolas,ui-monospace,monospace;background:#ffffff1f;border:1px solid #ffffff2b;border-bottom-width:2px;padding:.1em .5em;border-radius:6px;white-space:nowrap}
+.lebar{width:min(78rem,100% - 2*var(--tepi));margin-inline:auto}.pudar{color:var(--pudar)}
+.lompat{position:fixed;left:12px;top:-80px;z-index:20;background:#fff;color:var(--tinta);padding:12px 18px;border-radius:10px}.lompat:focus{top:12px}
+.tak{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* navigasi: pil yang melayang */
+header{position:fixed;inset:max(12px,env(safe-area-inset-top)) 0 auto;z-index:10;pointer-events:none}
+header .lebar{pointer-events:auto;display:flex;align-items:center;gap:clamp(10px,2.2vw,1.9rem);height:3.7rem;padding:0 .45rem 0 1rem;border-radius:2rem;background:#15122fef;border:1px solid var(--garis);box-shadow:0 .8rem 2rem #05031a59;width:min(62rem,100% - 2*var(--tepi))}
+.merek{display:flex;align-items:center;gap:.55rem;font-weight:700;color:inherit;text-decoration:none;margin-right:auto;min-height:44px}.merek img{width:1.8rem}
+nav a{color:#dcd8f5;text-decoration:none;font-size:.95rem;padding:.7rem 0}nav a:hover{color:#fff}
+.panjang{display:flex;gap:clamp(14px,2vw,1.7rem)}.pendek{display:none;position:relative}
+.pendek summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ffffff1a;cursor:pointer}.pendek summary::-webkit-details-marker{display:none}
+.pendek svg{width:20px}.pendek nav{position:absolute;right:0;top:58px;width:min(260px,80vw);background:#1b1844;border:1px solid var(--garis);border-radius:20px;padding:8px;display:grid;box-shadow:0 20px 50px #06041a99}
+.pendek nav a{padding:13px 16px;border-radius:13px;font-size:1.05rem}.pendek nav a:active{background:#ffffff1a}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.3rem;padding:.6rem 1.7rem;border-radius:2rem;background:var(--teks);color:var(--tinta);font-weight:680;text-decoration:none;text-align:center;transition:transform .25s var(--halus),background .2s}
+.tombol:hover{background:#fff;transform:translateY(-2px)}.tombol:active{transform:scale(.97)}
+.tombol.kecil{min-height:44px;padding:.3rem 1.2rem;font-size:.95rem}.tombol.sepi{background:#15122fcc;color:var(--teks);border:1px solid #ffffff40}.tombol.sepi:hover{background:#2b2567}
+
+/* layar pertama: filmnya sendiri */
+.film{position:relative;isolation:isolate;min-height:max(100svh,34rem);display:flex;flex-direction:column;overflow:clip;background:#231c57}
+
+.adegan{position:absolute;inset:0;z-index:-1}.adegan>*{position:absolute}.langit{inset:0}
+.senja{background:linear-gradient(#17133d,#2c2264 26%,#563a85 48%,#a85f99 66%,#ee9a94 80%,#ffc79f)}
+.siang{background:linear-gradient(#2d2f86,#4d51b4 34%,#8a7fd0 60%,#d8a3c4 78%,#ffd9b4);opacity:0}
+.gelap-langit{background:linear-gradient(#070818,#0e1440 40%,#1d2f78 70%,#3f58a8);opacity:0}
+.bintang{inset:0 0 25%;background:url(gambar/bintang.webp) center top/max(100%,1100px) auto;opacity:.4}
+.matahari,.purnama{left:76%;border-radius:50%;aspect-ratio:1}
+.matahari{bottom:calc(max(100vw,980px)*.175);width:clamp(6rem,11vw,11rem);margin-left:calc(clamp(6rem,11vw,11rem)/-2);background:#fff3e0;box-shadow:0 0 3rem .6rem #ffdcb4b3}.matahari::before{content:"";position:absolute;inset:-165%;border-radius:50%;background:radial-gradient(closest-side,#ffd3a899 20%,#ffb48a4d 48%,#ffb48a1a 74%,#ffb48a00);z-index:-1}
+.purnama{top:17%;width:clamp(4.2rem,7.4vw,7.5rem);background:radial-gradient(circle at 34% 36%,#d5def5 0 11%,#0000 11.6%),radial-gradient(circle at 66% 58%,#d5def5 0 14%,#0000 14.6%),radial-gradient(circle at 42% 74%,#d5def5 0 7%,#0000 7.6%),#f2f6ff;box-shadow:0 0 5rem 1rem #a9c0ff80;transform:translateY(75svh)}
+.lapis{left:50%;bottom:-2.5rem;width:max(100%,980px);margin-left:calc(max(100%,980px)/-2);aspect-ratio:1920/613}
+.redup{inset:auto 0 0;height:min(55%,34rem);background:linear-gradient(#0a0a2600,#0a0a26 65%);opacity:0}.alas{inset:auto 0 0;height:min(24%,13rem);background:linear-gradient(#100e2b00,#100e2bd9)}
+.film .kata{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:6rem}
+.film h1{max-width:12ch;text-shadow:0 .06em .5em #17133d59}
+.film .kata p{margin:1.5rem 0 1.9rem;font-size:clamp(1.1rem,1.5vw,1.4rem);max-width:36ch;color:#f1eeff;text-shadow:0 0 1.2rem #17133d99}
+.ajakan{display:flex;gap:.7rem;flex-wrap:wrap}.film .kata .catatan{font-size:.94rem;margin:1rem 0 0}
+.putar{padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
+.subtitle{margin:0 auto;padding:0 1rem;min-height:2.6em;display:flex;align-items:flex-end;justify-content:center;font-size:clamp(1.25rem,2.2vw,2.1rem);line-height:1.25;font-weight:500;text-align:center;max-width:24em;text-shadow:0 0 3px #000,0 0 3px #000,0 2px 10px #000b}
+.subtitle p{max-width:none;text-wrap:balance}.subtitle span{display:inline-block;white-space:pre}
+.bilah{width:min(43rem,100%);margin:.9rem auto 0;background:#18181ff5;border:1px solid #ffffff24;border-radius:1.2rem;padding:.55rem .9rem .5rem}
+.baris{display:flex;align-items:center;gap:.8rem;font-size:.9rem;font-variant-numeric:tabular-nums}.baris.tengah{justify-content:center;gap:.4rem;position:relative}
+.geser{flex:1;appearance:none;-webkit-appearance:none;height:32px;margin:0;background:linear-gradient(#fff,#fff) left center/calc(var(--p)*100%) 5px no-repeat,linear-gradient(#ffffff3d,#ffffff3d) center/100% 5px no-repeat;border-radius:4px;cursor:pointer;touch-action:pan-y}
+.geser::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px #0008}.geser::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
+.bulat{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s,transform .2s}.bulat:hover{background:#ffffff1f}.bulat:active{transform:scale(.9)}.bulat svg{width:21px;height:21px;fill:currentColor}
+.bulat .garis{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.penuh{position:absolute;right:0}
+
+.bagian{padding-block:var(--jeda)}.dalam{background:var(--dalam)}
+.kepala{max-width:50rem;margin-bottom:clamp(1.8rem,3.6vw,3.2rem)}.kepala p{margin-top:1.1rem;font-size:1.12rem;color:var(--pudar)}
+.catat{font-size:.92rem;color:var(--pudar);margin-top:1.3rem;max-width:85ch}
+.jendela{border-radius:clamp(14px,1.5vw,24px);border:1px solid #ffffff30;box-shadow:0 2rem 5rem #05031a99;overflow:hidden;background:#111}
+
+/* tampilan asli */
+.atur{display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:space-between;margin-bottom:1.1rem}
+.pilih{display:flex;background:#ffffff17;border-radius:1.7rem;padding:4px;max-width:100%}
+.pilih button{min-height:44px;padding:0 1.15rem;border-radius:1.5rem;font-size:.96rem;font-weight:600;color:#d6d2ee;transition:background .25s,color .25s;white-space:nowrap}.pilih button:hover{color:#fff}
+.pilih [aria-pressed=true]{background:#8f8dff;color:#14113a}.pilih [aria-pressed=true]:hover{color:#14113a}
+.layar{position:relative;aspect-ratio:16/9}.layar picture{position:absolute;inset:0;opacity:0;transition:opacity .45s}.layar picture.tampak{opacity:1;z-index:1}.layar img{width:100%;height:100%;object-fit:cover}
+#jelas{min-height:3.2em;margin-top:1.2rem;font-size:1.08rem;color:var(--pudar)}
+
+.bioskop{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,23rem)}
+.panggung{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a1030;display:flex;flex-direction:column;justify-content:flex-end}
+.panggung>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.panggung>img.tampak{opacity:1}.panggung .subtitle{position:relative}
+.judul{position:absolute;left:.8rem;top:.8rem;max-width:calc(100% - 1.6rem);background:#17171ff0;border:1px solid #ffffff1f;border-radius:1.2rem;padding:.35rem .95rem;font-size:.86rem;font-weight:600}
+.kendali{position:relative;margin:.9rem;background:#18181ff5;border:1px solid #ffffff1f;border-radius:1.1rem;padding:.6rem .8rem;display:flex;align-items:center;gap:.8rem}
+.alur{flex:1;height:5px;border-radius:3px;background:#ffffff33;overflow:hidden}.alur i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s var(--halus)}
+.kendali .pilih{flex:none}.kendali .pilih button{padding:0 1rem;font-size:.92rem}
+.naskah{list-style:none;margin:0;padding:.7rem;background:#18181f;display:flex;flex-direction:column;justify-content:center;font-size:.95rem}
+.naskah li{padding:.5rem .8rem;border-radius:.7rem;display:flex;gap:.8rem;color:#d6d4e2;transition:background .3s,color .3s}.naskah li>time{color:#a09db4;font-size:.84rem;padding-top:.1em;font-variant-numeric:tabular-nums}
+.naskah .kini{background:#8f8dff2b;color:#c9c7ff}
+.naskah li span{transition:opacity .25s;transition-delay:calc(var(--i)*35ms)}.naskah.ganti span{opacity:0}
+
+.cari{display:grid;grid-template-columns:minmax(18rem,26rem) minmax(0,1fr);background:#18181f}.cari .panggung{order:2;aspect-ratio:auto;min-height:clamp(24rem,42vw,36rem)}.cari .subtitle{margin-bottom:1.6rem}
+.kotak{padding:1rem;display:flex;flex-direction:column;gap:.8rem}
+.kotak input{width:100%;min-height:50px;border-radius:.9rem;border:1.5px solid #8f8dff;background:#0f0f15;padding:0 1rem;font-size:max(16px,1rem)}
+.saran{display:flex;gap:.5rem;flex-wrap:wrap}.saran button{min-height:44px;padding:0 1rem;border-radius:1.4rem;background:#ffffff17;font-size:.92rem}.saran button:hover{background:#ffffff2b}
+.hasil{list-style:none;margin:0;padding:0;height:20rem;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.hasil button{display:block;width:100%;text-align:left;padding:.62rem .8rem;border-radius:.8rem}.hasil button:hover{background:#ffffff12}.hasil [aria-current=true]{background:#8f8dff2b}
+.hasil small{display:block;color:#a5a2b8;font-size:.84rem}.hasil mark{background:#8f8dff;color:#14113a;border-radius:3px;padding:0 .1em}.hasil .kosong{padding:.8rem;color:var(--pudar)}
+
+/* kotak-kotak fitur */
+.petak{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.3vw,20px)}
+.ubin{position:relative;isolation:isolate;overflow:hidden;border-radius:clamp(20px,2vw,32px);padding:clamp(1.3rem,2vw,2rem);background:#1e1a49;grid-column:span 2;min-height:21rem;display:flex;flex-direction:column}
+.ubin p{margin-top:.55rem;color:#d8d4f3;max-width:42ch}.ubin .bawah{margin-top:auto;padding-top:1.4rem}
+.ubin.lbr{grid-column:span 4}.ubin.stg{grid-column:span 3}.ubin.pnh{grid-column:1/-1;min-height:0}
+.ubin.gbr{background:#0c1233}.ubin>.latar{position:absolute;inset:0;z-index:-1}.latar img{width:100%;height:100%;object-fit:cover}
+.latar::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--dari,#0c1233f2) 12%,#0c123300 62%)}
+.kata-ubin .latar img{object-position:50% 100%}.kata-ubin{min-height:29rem}
+.hp-ubin{background:var(--lila);color:var(--tinta);grid-row:span 1}.hp-ubin p{color:#39336f;padding-bottom:1.5rem}
+.ponsel{width:min(16rem,86%);margin:1.6rem auto -3.2rem;background:#121218;color:#f0f0f6;border:.42rem solid #2b2759;border-bottom:0;border-radius:2.1rem 2.1rem 0 0;padding:1.5rem .9rem 3.6rem;font-size:.8rem;font-weight:600;box-shadow:0 1.2rem 2.5rem #2b275966}
+.ponsel b{display:block;text-align:center;font-size:.92rem;margin-bottom:.8rem}.ponsel div{background:#1d1d24;border-radius:1rem;padding:.9rem .8rem;margin-bottom:.7rem}
+.ponsel div i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,#8f8dff 44%,#ffffff33 0)}.ponsel ul{list-style:none;margin:0 0 .5rem;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem}.ponsel li{background:#292933;border-radius:.8rem;min-height:2.9rem;display:grid;place-items:center}.ponsel .u{background:#8f8dff;color:#11101f}
+.hangat{position:absolute;inset:0;background:#4a1c00;opacity:0;transition:opacity .7s;mix-blend-mode:normal}.hangat.nyala{opacity:.52}
+.saklar{display:flex;align-items:center;gap:.8rem;min-height:48px;padding:0 1.1rem 0 .6rem;border-radius:2rem;background:#18181ff5;border:1px solid #ffffff24;font-weight:600}
+.saklar i{width:2.9rem;height:1.7rem;border-radius:1rem;background:#ffffff40;padding:.2rem;transition:background .25s}.saklar i::after{content:"";display:block;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;transition:transform .3s var(--halus)}.saklar[aria-pressed=true] i{background:#8f8dff}.saklar[aria-pressed=true] i::after{transform:translateX(1.2rem)}
+.pita{display:grid;grid-template-columns:repeat(10,1fr);height:7.4rem;margin-bottom:1rem}.pita i{position:relative;justify-self:center;width:4px;border-radius:2px;background:#ffffff33}.pita i::after{content:"";position:absolute;left:-6px;top:calc(50% - 8px);width:16px;height:16px;border-radius:50%;background:#fff;transform:translateY(calc(var(--g)*-2.9rem));transition:transform .6s var(--halus);transition-delay:calc(var(--i)*25ms)}
+.ubin .pilih{width:fit-content}.ubin .pilih button{padding:0 .95rem;font-size:.9rem}
+.lompatan .bilah{margin:0;width:100%}.lompatan .alur{height:8px;position:relative;background:linear-gradient(90deg,#8f8dff8c 34%,#ffffff33 0)}.lompatan .alur i{transition-duration:.9s}
+.lewat{align-self:flex-end;min-height:46px;padding:0 1.2rem;border-radius:1.6rem;background:#fff;color:var(--tinta);font-weight:680;margin-bottom:.7rem;transition:transform .2s var(--halus)}.lewat:active{transform:scale(.95)}
+.ubin p+.seri,.ubin p+.lewat{margin-top:auto}.ubin:has(.seri) p{padding-bottom:1.3rem}.seri{list-style:none;margin:0;padding:.3rem 1rem;background:#0f0d2a;border-radius:1.1rem}.seri li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;padding:.7rem 0;border-top:1px solid var(--garis);font-weight:600;font-size:.96rem}.seri li:first-child{border:0}.seri small{color:var(--pudar);font-weight:400;font-size:.88rem}.seri i{grid-column:1/-1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ungu) calc(var(--n)*100%),#ffffff2b 0)}
+.format{display:flex;flex-wrap:wrap;gap:.1em .55em;margin-top:1.2rem;font:680 clamp(1.7rem,4.5vw,3.7rem)/1.12 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;color:var(--ungu)}.format span:nth-child(3n+2){color:var(--persik)}.format span:nth-child(3n){color:#fff}
+.ubin.ringkas{min-height:0}
+
+/* keyboard */
+.papan{max-width:58rem;margin-inline:auto;background:#1b1745;border:1px solid var(--garis);border-radius:clamp(18px,2.4vw,34px);padding:clamp(8px,1.8vw,24px);touch-action:manipulation}
+.tulis{display:flex;align-items:center;gap:1rem;min-height:clamp(5.6rem,11vw,8rem);padding:0 clamp(.7rem,2vw,1.4rem) .6rem;font:660 clamp(1.3rem,3.3vw,2.5rem)/1.12 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.024em}.tulis kbd{flex:none;font-size:.62em;letter-spacing:0;padding:.35em .65em;background:var(--persik);color:var(--tinta);border-color:#e39a6c}
+.deret{display:flex;justify-content:center;gap:clamp(3px,.75vw,9px);margin-top:clamp(5px,.75vw,9px)}
+.tuts{flex:0 1 4.7rem;height:clamp(46px,6vw,4.3rem);border-radius:clamp(7px,1vw,14px);background:#322c6e;box-shadow:inset 0 -3px #221d52;font-weight:640;font-size:clamp(.95rem,1.7vw,1.25rem);transition:background .15s,transform .12s,color .15s}.tuts:hover{background:#443d8e}.tuts.kini,.tuts[aria-pressed=true]{background:var(--persik);color:var(--tinta);box-shadow:inset 0 -3px #e39a6c}.tuts:active,.tuts.kini{transform:translateY(2px)}
+.tuts.shift{flex-basis:7.4rem;font-size:clamp(.8rem,1.4vw,1.05rem)}.tuts.spasi{flex-basis:26rem}
+
+/* perbandingan: bidang terang */
+.terang{background:var(--persik);color:var(--tinta);color-scheme:light}.terang .kepala p,.terang .catat{color:#54375a}.terang :focus-visible{outline-color:#4338b8}
+.juara{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(1.2rem,4vw,4rem);align-items:end;margin-bottom:clamp(2.4rem,5vw,4.5rem)}
+.juara b{display:block;font:700 clamp(4.2rem,13vw,11rem)/.84 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.06em;white-space:nowrap}.juara .lawan b{font-size:clamp(2.4rem,6vw,5rem);opacity:.62;letter-spacing:-.045em}.juara span{display:block;margin-top:1.7rem;font-weight:660}.juara p{font-size:1.15rem;padding-bottom:.1rem}
+.ukur{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr));gap:2.2rem clamp(2rem,6vw,5rem)}.ukur h3{font-size:1.15rem;margin-bottom:.6rem}
+.batang{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.8rem;align-items:center;margin-top:.45rem}.batang div{display:flex;align-items:center;gap:.7rem}
+.batang i{flex:none;height:1.5rem;border-radius:.4rem;background:#d98f72;width:calc((100% - 9.6rem)*var(--n));transform-origin:left}.batang b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.kita{font-weight:660}.kita b{font-weight:700}.kita i{background:#3d32a8}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:1rem 1.2rem 1rem 0;border-bottom:1px solid var(--garis)}thead th{color:var(--pudar);font-weight:600}tbody th{font-weight:600;width:25%}td:nth-child(2){color:var(--persik)}
+
+.unduh{position:relative;background:var(--malam) url(gambar/bulan.webp) 62% center/cover no-repeat}
+.pilihan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:clamp(12px,1.3vw,20px)}
+.kartu{background:#0d1130f5;border:1px solid #ffffff2b;border-radius:clamp(20px,2vw,30px);padding:clamp(1.4rem,2.4vw,2.1rem);display:flex;flex-direction:column}.kartu p{margin:.7rem 0 1.7rem;color:#d0d6f5}.kartu .tombol{margin-top:auto}
+.kartu.cocok{border:2px solid var(--persik)}.cocok h3::after{content:"Cocok untuk komputermu";display:block;margin-top:.3rem;font-size:.86rem;font-weight:600;color:var(--persik);letter-spacing:0}
+.kirim{display:none;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.1rem}.kirim p{margin:.4rem 0 0}.hp .kirim{display:flex;flex-direction:row}.kirim .tombol{margin:0}
+.tj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.5rem,5vw,5rem)}
+details.tanya{border-bottom:1px solid var(--garis)}.tanya summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.3rem 0;font-weight:650;font-size:1.14rem}.tanya summary::-webkit-details-marker{display:none}
+.tanya summary::after{content:"";flex:none;width:.6rem;height:.6rem;margin-right:.3rem;border:solid var(--ungu);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .3s var(--halus)}.tanya[open] summary::after{transform:rotate(225deg)}.tanya p{padding-bottom:1.5rem;color:var(--pudar)}
+footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area-inset-bottom));font-size:.94rem;color:var(--pudar);background:var(--dalam)}footer .lebar{display:flex;gap:.4rem 1.8rem;flex-wrap:wrap}footer a{padding:.6rem 0}footer p{flex-basis:100%;max-width:none;margin-top:.6rem}
+
+@media(max-width:1000px){
+ .bioskop{grid-template-columns:minmax(0,1fr)}.naskah{display:none}.cari{grid-template-columns:minmax(0,1fr)}.cari .panggung{order:0;aspect-ratio:16/10;min-height:0}.hasil{height:15.5rem}
+ .ubin,.ubin.stg{grid-column:span 3}.ubin.lbr{grid-column:1/-1}.ubin.ringkas{grid-column:1/-1}
+ .juara{grid-template-columns:auto minmax(0,1fr)}.juara p{grid-column:1/-1}
+}
+@media(max-width:820px){.panjang{display:none}.pendek{display:block}.tj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .film .kata{justify-content:flex-start;padding-top:6.4rem;padding-bottom:4.6rem}.film .kata p{margin:1.1rem 0 1.4rem}.ajakan{width:100%}.ajakan .tombol{flex:1 1 11rem;padding-inline:1rem}
+ .matahari,.purnama{left:78%}.purnama{top:52%}
+ .atur .pilih{width:100%}.atur .pilih button{flex:1;padding:0 .3rem;font-size:.9rem}.layar{aspect-ratio:810/960}
+ .bioskop .panggung{aspect-ratio:4/5}.kendali{flex-wrap:wrap;margin:.6rem}.kendali .pilih{flex:1 0 100%;order:3}.kendali .pilih button{flex:1}
+ .ubin,.ubin.stg,.ubin.lbr{grid-column:1/-1;min-height:18rem}.ubin.ringkas,.ubin.pnh{min-height:0}.kata-ubin{min-height:27rem!important}.latar picture{position:absolute;inset:auto 0 0}.latar picture img{height:auto}
+ .papan{margin-inline:calc(var(--tepi)*-.5)}.deret{gap:4px}.tuts.shift{flex-basis:4.4rem}
+ thead{position:absolute;display:block;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody tr{display:block;padding:1rem 0;border-bottom:1px solid var(--garis)}tbody th,td{display:block;width:auto;border:0;padding:.2rem 0}td{padding-left:6.4rem;position:relative}td::before{content:attr(data-l);position:absolute;left:0;color:var(--pudar)}
+ .batang{grid-template-columns:5rem minmax(0,1fr)}.kirim .tombol,.kartu .tombol{width:100%}
+}
+@media(max-width:350px){h1{font-size:2.7rem}.batang i{width:calc((100% - 8.8rem)*var(--n))}.batang{grid-template-columns:4.6rem minmax(0,1fr);gap:.5rem;font-size:.86rem}.merek{font-size:.95rem}.atur .pilih button{font-size:.8rem}.juara{gap:.9rem}.juara b{font-size:3.6rem}.juara .lawan b{font-size:2rem}.film{min-height:44rem}}
+@media(max-height:820px) and (min-width:601px){.film .kata{padding-top:5rem}h1{font-size:clamp(2.9rem,min(7.4vw,13svh),6rem)}.film .kata p{margin:1rem 0 1.1rem;max-width:46ch;font-size:1.1rem}.film .kata .catatan{margin:.7rem 0 0}.film .subtitle{min-height:1.7em}.putar{padding-bottom:1rem}}
+@media(max-height:560px) and (min-width:601px){.film{min-height:max(100svh,27rem)}h1{font-size:clamp(2.6rem,7vw,4rem)}.film .kata{padding-top:5.6rem}.film .kata p{margin:.8rem 0 1rem}.film .kata .catatan{display:none}}
+@media print{header,.adegan{display:none}}
+
+/* adegan 80 detik: senja, malam, fajar, siang, lalu senja lagi. Hanya geser dan tembus pandang, supaya ringan. */
+.adegan>*{animation:none 80s linear infinite paused}
+.adegan .matahari{animation-name:surya}@keyframes surya{0%{transform:none}14%,70%{transform:translateY(20rem)}70.01%{transform:translate(-9vw,20rem)}90%{transform:translate(-4vw,-5rem)}100%{transform:none}}
+.adegan .purnama{animation-name:candra}@keyframes candra{0%,16%{transform:translateY(75svh)}38%,50%{transform:none}70%,100%{transform:translateY(75svh)}}
+.adegan .gelap-langit{animation-name:malam}@keyframes malam{0%,3%{opacity:0}22%,60%{opacity:1}78%,100%{opacity:0}}
+.adegan .redup{animation-name:redup}@keyframes redup{0%,3%{opacity:0}22%,60%{opacity:.8}78%,100%{opacity:0}}
+.adegan .siang{animation-name:siang}@keyframes siang{0%,74%{opacity:0}88%,92%{opacity:1}100%{opacity:0}}
+.adegan .bintang{animation-name:gemintang}@keyframes gemintang{0%{opacity:.4}22%,60%{opacity:1}78%,92%{opacity:0}100%{opacity:.4}}
+@media(prefers-reduced-motion:no-preference){
+ .subtitle.baru span{animation:kata .45s var(--halus) both;animation-delay:calc(var(--i)*38ms)}@keyframes kata{from{opacity:0;transform:translateY(.45em)}}
+ .film .kata>*{animation:masuk .9s var(--halus) both}.film .kata>:nth-child(2){animation-delay:.08s}.film .kata>:nth-child(3){animation-delay:.16s}.film .kata>:nth-child(4){animation-delay:.24s}@keyframes masuk{from{opacity:0;transform:translateY(1.6rem)}}
+ .js .muncul{transform:translateY(1.6rem);transition:transform .9s var(--halus)}.js .muncul.sudah{transform:none}
+ .js .batang i{transform:scaleX(.12);transition:transform 1.2s .15s var(--halus)}.js .sudah .batang i{transform:none}
+ @supports(animation-timeline:view()){.maju{animation:maju linear both;animation-timeline:view();animation-range:entry 0% entry 80%}@keyframes maju{from{scale:.92}}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tombol,.bulat,.tuts,.lewat{transition:background .2s,color .2s}}
+</style>
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header><div class="lebar">
+ <a class="merek" href="#atas"><img src="ikon.svg" alt="" width="32" height="32">ZENPLAY</a>
+ <nav class="panjang" aria-label="Bagian halaman"><a href="#tampilan">Tampilan</a><a href="#fitur">Fitur</a><a href="#banding">Perbandingan</a><a href="#tanya">Tanya jawab</a></nav>
+ <a class="tombol kecil" href="#unduh">Unduh</a>
+ <details class="pendek"><summary aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><nav aria-label="Menu"><a href="#tampilan">Tampilan</a><a href="#fitur">Fitur</a><a href="#banding">Perbandingan</a><a href="#tanya">Tanya jawab</a><a href="https://github.com/AuraXaviera/ZENPLAY">GitHub</a></nav></details>
+</div></header>
+
+<main id="isi">
+<section class="film" id="atas">
+ <div class="adegan" aria-hidden="true"><div class="langit senja"></div><div class="langit siang"></div><div class="langit gelap-langit"></div><div class="bintang"></div><div class="matahari"></div><div class="purnama"></div><img class="lapis" src="gambar/bukit1.webp" alt=""><img class="lapis" src="gambar/bukit2.webp" alt=""><img class="lapis" src="gambar/bukit3.webp" alt=""><img class="lapis" src="gambar/bukit4.webp" alt=""><img class="lapis" src="gambar/hutan.webp" alt=""><div class="redup"></div><div class="alas"></div></div>
+ <div class="kata lebar">
+  <h1>Filmnya yang utama.</h1>
+  <p>Pemutar video yang ringan untuk Windows dan Linux. Subtitle Inggris bisa jadi bahasa Indonesia tanpa internet.</p>
+  <div class="ajakan"><a class="tombol" id="utama" href="https://github.com/AuraXaviera/ZENPLAY/releases/latest/download/ZENPLAY-Pemasang.exe">Unduh untuk Windows</a><a class="tombol sepi" id="lain" href="https://github.com/AuraXaviera/ZENPLAY/releases/latest/download/ZENPLAY-Linux.zip">Unduh untuk Linux</a></div>
+  <p class="catatan">Versi 0.6.1. Gratis, tanpa iklan, tanpa akun.</p>
+ </div>
+ <div class="putar lebar">
+  <div class="subtitle" aria-hidden="true">Geser garis waktunya, mataharinya ikut.</div>
+  <div class="bilah" role="group" aria-label="Contoh bilah kontrol">
+   <div class="baris"><span id="lalu">0:02:03</span><input class="geser" id="waktu" type="range" min="0" max="1000" value="20" style="--p:.02" aria-label="Posisi film"><span id="sisa">-1:40:09</span></div>
+   <div class="baris tengah"><button class="bulat" id="mundur" type="button" aria-label="Mundur"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="garis" d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></svg></button><button class="bulat" id="film-main" type="button" aria-label="Putar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><button class="bulat" id="maju" type="button" aria-label="Maju"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="garis" d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></button><button class="bulat penuh" id="penuh" type="button" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="garis" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+  </div>
+ </div>
+</section>
+
+<section class="bagian lebar" id="tampilan">
+ <div class="kepala muncul"><h2>Semua ada, tapi tidak menghalangi</h2><p>Ini potret aplikasinya. Pilih halamannya, lalu coba mode terang.</p></div>
+ <div class="atur"><div class="pilih" role="group" aria-label="Halaman"><button type="button" data-a="utama" aria-pressed="true">Menonton</button><button type="button" data-a="daftar" aria-pressed="false">Daftar</button><button type="button" data-a="teks" aria-pressed="false">Subtitle</button><button type="button" data-a="suara" aria-pressed="false">Suara</button><button type="button" data-a="awal" aria-pressed="false">Awal</button></div>
+ <div class="pilih" role="group" aria-label="Mode warna"><button type="button" data-m="gelap" aria-pressed="true">Gelap</button><button type="button" data-m="terang" aria-pressed="false">Terang</button></div></div>
+ <div class="jendela layar maju"><picture class="tampak" data-id="utama-gelap"><source media="(max-width:600px)" srcset="gambar/layar-utama-gelap-hp.webp"><img src="gambar/layar-utama-gelap.webp" srcset="gambar/layar-utama-gelap-960.webp 960w, gambar/layar-utama-gelap.webp 1920w" sizes="(max-width:1300px) 94vw, 78rem" width="1920" height="1080" loading="lazy" alt="ZENPLAY memutar film, dengan subtitle dan bilah kontrol kecil di bawah"></picture></div>
+ <p id="jelas" role="status">Saat menonton, yang tersisa hanya bilah kecil di bawah. Bilah itu menghilang sendiri begitu tetikusnya diam.</p>
+</section>
+
+<section class="dalam"><div class="bagian lebar" id="terjemah">
+ <div class="kepala muncul"><h2>Subtitle Inggris jadi Indonesia, di komputermu sendiri</h2><p>Tekan <kbd>Shift+J</kbd>. Kamusnya sudah ikut di dalam ZENPLAY, jadi tidak ada yang dikirim ke internet. Coba di contoh ini.</p></div>
+ <div class="jendela bioskop muncul" id="bioskop">
+  <div class="panggung"><img class="tampak" src="gambar/bulan.webp" loading="lazy" width="1600" height="900" alt="Danau di malam hari dengan bulan purnama"><div class="judul">Danau Bulan.mkv</div><div class="subtitle" lang="en">Do you hear that?</div>
+   <div class="kendali"><button class="bulat" id="main" type="button" aria-label="Putar contoh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><div class="alur"><i></i></div><div class="pilih" role="group" aria-label="Bahasa subtitle"><button type="button" aria-pressed="true">Inggris</button><button type="button" aria-pressed="false">Indonesia</button></div></div>
+  </div>
+  <ol class="naskah" aria-hidden="true"></ol>
+ </div>
+ <p class="catat">Kalimat Indonesia di atas hasil terjemahan ZENPLAY sendiri. Subtitle 1.500 baris selesai sekitar 6 detik di Core i5-10500, dan bisa sekaligus satu folder. Terjemahan mesin tetap ada janggalnya, terutama di kalimat panjang dan permainan kata.</p>
+</div></section>
+
+<section class="biasa"><div class="bagian lebar">
+ <div class="kepala muncul"><h2>Cari dialog di semua filmmu</h2><p>Ingat kalimatnya, lupa filmnya? Tulis sepotong dialognya, lalu ZENPLAY langsung memutar adegannya. Di aplikasinya, tekan <kbd>Ctrl+/</kbd>.</p></div>
+ <div class="jendela cari muncul" id="cari">
+  <div class="panggung"><img class="tampak" data-a="kota" src="gambar/kota.webp" loading="lazy" width="1600" height="900" alt=""><img data-a="planet" src="gambar/planet.webp" loading="lazy" width="1600" height="900" alt=""><img data-a="bulan" src="gambar/bulan.webp" loading="lazy" width="1600" height="900" alt=""><img data-a="senja" src="gambar/senja.webp" loading="lazy" width="1600" height="900" alt=""><div class="judul">Kota Tak Tidur S01E01, 16:10</div><div class="subtitle" aria-live="polite">This city never sleeps.</div></div>
+  <div class="kotak"><input type="search" value="city" aria-label="Cari dialog di contoh ini" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div class="saran"><button type="button">lights</button><button type="button">letter</button><button type="button">secrets</button><button type="button">matahari</button></div><div class="pudar" id="jumlah" role="status"></div><ul class="hasil"></ul></div>
+ </div>
+ <p class="catat">ZENPLAY membaca subtitle di samping film dan di dalam MKV, dari folder yang kamu tambahkan.</p>
+</div></section>
+
+
+<section class="dalam" id="fitur"><div class="bagian lebar">
+ <div class="kepala muncul"><h2>Hal kecil yang bikin betah</h2></div>
+ <div class="petak">
+  <article class="ubin lbr gbr kata-ubin muncul"><div class="latar"><picture><source media="(max-width:600px)" srcset="gambar/kata-hp.webp" width="905" height="608"><img src="gambar/kata.webp" loading="lazy" width="1920" height="1080" alt="Kartu arti kata secrets di atas video danau malam"></picture></div><h3>Belajar bahasa sambil menonton</h3><p>Tekan <kbd>D</kbd>, pilih katanya, lihat artinya, simpan, lalu latih lagi nanti. Kamusnya kamu tambahkan sendiri.</p></article>
+  <article class="ubin hp-ubin muncul"><h3>HP jadi remote</h3><p>Pindai kodenya, lalu atur film dari kasur. Cukup di Wi-Fi yang sama.</p><div class="ponsel bawah" aria-hidden="true"><b>Danau Bulan</b><div><i></i></div><ul><li>-10</li><li class="u">Jeda</li><li>+10</li></ul><ul><li>Bisukan</li><li>Subtitle</li><li>Penuh</li></ul></div></article>
+  <article class="ubin gbr muncul" style="--dari:#1c1548f0"><div class="latar"><img src="gambar/senja.webp" loading="lazy" width="1600" height="900" alt=""><div class="hangat"></div></div><h3>Mode malam</h3><p>Gambarnya dihangatkan dan diredupkan. Bisa menyala sendiri pukul 18.00 sampai 06.00.</p><div class="bawah"><button class="saklar" type="button" aria-pressed="false"><i></i>Mode malam</button></div></article>
+  <article class="ubin suara-ubin muncul"><h3>Dialog lebih jelas</h3><p>Suara orang dinaikkan, ledakan diredam.</p><div class="bawah"><div class="pita" aria-hidden="true"><i style="--i:0;--g:-0.6"></i><i style="--i:1;--g:-0.35"></i><i style="--i:2;--g:-0.1"></i><i style="--i:3;--g:0.2"></i><i style="--i:4;--g:0.5"></i><i style="--i:5;--g:0.55"></i><i style="--i:6;--g:0.25"></i><i style="--i:7;--g:0"></i><i style="--i:8;--g:-0.15"></i><i style="--i:9;--g:-0.3"></i></div><div class="pilih" role="group" aria-label="Contoh equalizer"><button type="button" aria-pressed="false">Datar</button><button type="button" aria-pressed="true">Dialog jelas</button></div></div></article>
+  <article class="ubin gbr lompatan muncul" style="--dari:#171238f0"><div class="latar"><img src="gambar/kota.webp" loading="lazy" width="1600" height="900" alt=""></div><h3>Lewati pembuka</h3><p>Lagu yang sama di tiap episode dikenali sendiri.</p><button class="lewat" type="button">Lewati pembuka</button><div class="bilah" aria-hidden="true"><div class="alur" style="--p:.05"><i style="--p:.05"></i></div></div></article>
+  <article class="ubin stg muncul"><h3>Lanjut dari menit terakhir</h3><p>Pustaka serial mengenali episode dari nama filenya, dan mengingat sampai mana kamu menonton.</p><ul class="seri"><li>Kota Tak Tidur, episode 2<small>55:00 dari 1:42:12</small><i style="--n:0.54"></i></li><li>Surat dari Saturnus<small>18:50 dari 1:42:12</small><i style="--n:0.18"></i></li><li>Danau Bulan<small>1:26:50 dari 1:42:12</small><i style="--n:0.85"></i></li></ul></article>
+  <article class="ubin stg muncul" style="background:#14306b"><h3>Bawa ke komputer lain</h3><p>Posisi terakhir ikut lewat folder bersama milikmu sendiri, tanpa akun. Ada juga versi portabel untuk flashdisk.</p><div class="bawah"><h3>Pindah dari PotPlayer</h3><p>Daftar putar dan bookmark lamamu bisa dibuka di sini.</p></div></article>
+  <article class="ubin pnh muncul"><h3>Hampir semua format langsung jalan, sampai 8K</h3><div class="format"><span>MKV</span><span>MP4</span><span>HEVC</span><span>AV1</span><span>VP9</span><span>HDR10</span><span>Dolby Vision</span><span>AVS3</span><span>EVC</span><span>ProRes</span><span>FLAC</span><span>Opus</span></div></article>
+ </div>
+</div></section>
+
+<section class="bagian lebar" id="tombol">
+ <div class="kepala muncul"><h2>Setiap huruf ada gunanya</h2><p>Tekan keyboardmu atau sentuh tombolnya. Semuanya bisa diganti di Pengaturan.</p></div>
+ <div class="papan muncul"><div class="tulis" role="status"><kbd id="kunci">K</kbd><span id="fungsi">Lewati pembuka atau penutup</span></div>
+  <div class="deret"><button class="tuts" type="button" data-k="q">Q</button><button class="tuts" type="button" data-k="w">W</button><button class="tuts" type="button" data-k="e">E</button><button class="tuts" type="button" data-k="r">R</button><button class="tuts" type="button" data-k="t">T</button><button class="tuts" type="button" data-k="y">Y</button><button class="tuts" type="button" data-k="u">U</button><button class="tuts" type="button" data-k="i">I</button><button class="tuts" type="button" data-k="o">O</button><button class="tuts" type="button" data-k="p">P</button></div><div class="deret"><button class="tuts" type="button" data-k="a">A</button><button class="tuts" type="button" data-k="s">S</button><button class="tuts" type="button" data-k="d">D</button><button class="tuts" type="button" data-k="f">F</button><button class="tuts" type="button" data-k="g">G</button><button class="tuts" type="button" data-k="h">H</button><button class="tuts" type="button" data-k="j">J</button><button class="tuts kini" type="button" data-k="k">K</button><button class="tuts" type="button" data-k="l">L</button></div><div class="deret"><button class="tuts shift" type="button" aria-pressed="false">Shift</button><button class="tuts" type="button" data-k="z">Z</button><button class="tuts" type="button" data-k="x">X</button><button class="tuts" type="button" data-k="c">C</button><button class="tuts" type="button" data-k="v">V</button><button class="tuts" type="button" data-k="b">B</button><button class="tuts" type="button" data-k="n">N</button><button class="tuts" type="button" data-k="m">M</button></div><div class="deret"><button class="tuts spasi" type="button" data-k=" " aria-label="Spasi"></button></div></div>
+</section>
+
+<section class="terang" id="banding"><div class="bagian lebar">
+ <div class="kepala muncul"><h2>Lebih ringan dari PotPlayer</h2></div>
+ <div class="juara muncul"><div><b>2,9%</b><span>ZENPLAY</span></div><div class="lawan"><b>16,9%</b><span>PotPlayer</span></div><p>Beban satu inti prosesor saat memutar film 1080p. Diukur bergantian di satu komputer, dengan akselerasi kartu grafis PotPlayer dinyalakan supaya adil.</p></div>
+ <div class="ukur"><div class="muncul"><h3>Memori saat memutar 4K HDR</h3><div class="batang kita"><span>ZENPLAY</span><div><i style="--n:0.396"></i><b>80 MB</b></div></div><div class="batang"><span>PotPlayer</span><div><i style="--n:1.000"></i><b>202 MB</b></div></div></div><div class="muncul"><h3>Memori saat memutar 1080p</h3><div class="batang kita"><span>ZENPLAY</span><div><i style="--n:0.697"></i><b>46 MB</b></div></div><div class="batang"><span>PotPlayer</span><div><i style="--n:1.000"></i><b>66 MB</b></div></div></div><div class="muncul"><h3>Memori kartu grafis saat 4K HDR</h3><div class="batang kita"><span>ZENPLAY</span><div><i style="--n:0.446"></i><b>289 MB</b></div></div><div class="batang"><span>PotPlayer</span><div><i style="--n:1.000"></i><b>648 MB</b></div></div></div><div class="muncul"><h3>Sampai gambar pertama tampil</h3><div class="batang kita"><span>ZENPLAY</span><div><i style="--n:0.247"></i><b>0,46 detik</b></div></div><div class="batang"><span>PotPlayer</span><div><i style="--n:1.000"></i><b>1,9 detik</b></div></div></div><div class="muncul"><h3>Beban satu inti prosesor saat 4K VP9</h3><div class="batang kita"><span>ZENPLAY</span><div><i style="--n:0.169"></i><b>3,7%</b></div></div><div class="batang"><span>PotPlayer</span><div><i style="--n:1.000"></i><b>21,9%</b></div></div></div><div class="muncul"><h3>Beban satu inti prosesor saat 4K HDR</h3><div class="batang kita"><span>ZENPLAY</span><div><i style="--n:0.667"></i><b>8,2%</b></div></div><div class="batang"><span>PotPlayer</span><div><i style="--n:1.000"></i><b>12,3%</b></div></div></div></div>
+ <p class="catat" style="margin-top:2.4rem">Diukur 28 Desember 2026: ZENPLAY 0.6.0 dan PotPlayer 26.10.21, Core i5-10500, GTX 1650 SUPER, Windows 11, video uji H.264 1080p dan HEVC HDR10 4K, 60 fps tanpa suara, jendela sama besar. Angkanya nilai tengah dari 4 sampai 8 putaran. Daftar putar PotPlayer terbuka seperti bawaannya, jadi videonya tampil lebih kecil. Hasil di komputermu bisa berbeda.</p>
+</div></section>
+
+<section class="dalam"><div class="bagian lebar">
+ <div class="kepala muncul"><h2>Pilih yang cocok untukmu</h2></div>
+ <table><thead><tr><td></td><th scope="col">ZENPLAY</th><th scope="col">PotPlayer</th><th scope="col">VLC</th></tr></thead><tbody><tr><th scope="row">Harga</th><td data-l="ZENPLAY">Gratis</td><td data-l="PotPlayer">Gratis</td><td data-l="VLC">Gratis</td></tr><tr><th scope="row">Windows</th><td data-l="ZENPLAY">Ya, 10 dan 11</td><td data-l="PotPlayer">Ya</td><td data-l="VLC">Ya</td></tr><tr><th scope="row">Linux</th><td data-l="ZENPLAY">Ya, Ubuntu 26.04</td><td data-l="PotPlayer">Tidak</td><td data-l="VLC">Ya, banyak distro</td></tr><tr><th scope="row">Mac, Android, iOS</th><td data-l="ZENPLAY">Tidak</td><td data-l="PotPlayer">Tidak</td><td data-l="VLC">Ya</td></tr><tr><th scope="row">Lisensi terbuka</th><td data-l="ZENPLAY">Ya, GPL-3.0</td><td data-l="PotPlayer">Tidak</td><td data-l="VLC">Ya</td></tr><tr><th scope="row">Terjemahan subtitle</th><td data-l="ZENPLAY">Inggris ke Indonesia, sudah ikut, tanpa internet</td><td data-l="PotPlayer">Banyak bahasa, lewat layanan online atau model yang dipasang sendiri</td><td data-l="VLC">Masih dikembangkan</td></tr><tr><th scope="row">Bahasa tampilan</th><td data-l="ZENPLAY">Indonesia dan Inggris</td><td data-l="PotPlayer">Banyak</td><td data-l="VLC">Banyak</td></tr><tr><th scope="row">Skin dan pengaya</th><td data-l="ZENPLAY">Tidak ada</td><td data-l="PotPlayer">Banyak</td><td data-l="VLC">Banyak</td></tr></tbody></table>
+ <p class="catat">Keadaan per Desember 2026. PotPlayer dan VLC adalah milik pembuatnya masing-masing, dan tidak terkait dengan ZENPLAY.</p>
+</div></section>
+
+<section class="unduh" id="unduh"><div class="bagian lebar">
+ <div class="kepala"><h2>Unduh ZENPLAY</h2></div>
+ <div class="kartu kirim"><div><h3>Sedang di HP?</h3><p>ZENPLAY dipasang di komputer. Kirim tautannya, lalu buka dari sana.</p></div><button class="tombol" id="kirim" type="button">Bagikan tautan</button></div>
+ <div class="pilihan">
+  <div class="kartu" id="k-windows"><h3>Windows</h3><p>Windows 10 dan 11, 64-bit. Dipasang tanpa hak administrator, dan versi lama langsung diperbarui.</p><a class="tombol" href="https://github.com/AuraXaviera/ZENPLAY/releases/latest/download/ZENPLAY-Pemasang.exe">Unduh pemasang</a></div>
+  <div class="kartu"><h3>Windows portabel</h3><p>Untuk flashdisk. Ekstrak lalu jalankan, dan semua pengaturannya ikut di folder yang sama.</p><a class="tombol" href="https://github.com/AuraXaviera/ZENPLAY/releases/latest/download/ZENPLAY-Portabel.zip">Unduh ZIP portabel</a></div>
+  <div class="kartu" id="k-linux"><h3>Linux</h3><p>Ubuntu 26.04, Intel atau AMD 64-bit. Ekstrak, buka terminal di foldernya, lalu jalankan <code>bash pasang.sh</code>.</p><a class="tombol" href="https://github.com/AuraXaviera/ZENPLAY/releases/latest/download/ZENPLAY-Linux.zip">Unduh ZIP Linux</a></div>
+ </div>
+</div></section>
+
+<section class="bagian lebar tj" id="tanya">
+ <h2>Tanya jawab</h2><div>
+ <details class="tanya"><summary>Kenapa Windows memberi peringatan saat memasang?</summary><p>Pemasangnya belum memakai tanda tangan digital berbayar, jadi Windows belum mengenal pembuatnya. Bila kamu mengunduhnya dari halaman ini, pilih "Info selengkapnya", lalu "Tetap jalankan". Sidik SHA-256 tiap berkas ada di halaman rilis untuk dicocokkan.</p></details>
+ <details class="tanya"><summary>Apakah ZENPLAY mengirim data?</summary><p>Tidak ada iklan dan tidak ada data penggunaan yang dikirim. Internet hanya dipakai saat kamu memintanya, misalnya membuka alamat video, mencari subtitle, atau memeriksa versi baru.</p></details>
+ <details class="tanya"><summary>Bagaimana cara memperbarui?</summary><p>Buka Pengaturan dengan <kbd>F5</kbd>, lalu Tentang, dan tekan "Cek" di baris Pembaruan. Bila ada versi baru, tombolnya membuka halaman unduhannya.</p></details>
+ <details class="tanya"><summary>Apakah gratis?</summary><p>Ya. ZENPLAY perangkat lunak bebas berlisensi GPL-3.0. Kode sumbernya ikut di dalam setiap paket.</p></details>
+ <details class="tanya"><summary>Ada versi Mac atau HP?</summary><p>Belum ada. Untuk sekarang hanya Windows dan Ubuntu.</p></details>
+</div></section>
+</main>
+
+<footer><div class="lebar"><a href="https://github.com/AuraXaviera/ZENPLAY/releases">Semua versi</a><a href="https://github.com/AuraXaviera/ZENPLAY/issues">Laporkan masalah</a><a href="https://github.com/AuraXaviera">AuraXaviera di GitHub</a>
+ <p>© 2026 AuraXaviera. GPL-3.0. Dibuat dengan mpv dan FFmpeg; kamus terjemahannya dari Mozilla. Film di gambar adalah ilustrasi buatan sendiri.</p></div></footer>
+<script>const $=(s,d=document)=>d.querySelector(s),$$=(s,d=document)=>[...d.querySelectorAll(s)],tenang=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const lihat=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("sudah");lihat.unobserve(e.target)}}),{rootMargin:"0px 0px 10% 0px"});$$(".muncul").forEach(e=>lihat.observe(e));
+function tulis(el,teks){const p=document.createElement("p");p.append(...teks.split(/(?<= )/).map((k,i)=>{const s=document.createElement("span");s.textContent=k;s.style.setProperty("--i",i);return s}));el.replaceChildren(p);el.classList.remove("baru");void el.offsetWidth;el.classList.add("baru")}
+{ // demo terjemahan
+ const baris=[["1:26:00","Do you hear that?","Kau dengar itu?"],["1:26:10","I hear nothing.","Aku tidak mendengar apa-apa."],["1:26:20","That is what I mean.","Itulah yang aku maksud."],["1:26:32","We used to come here every summer.","Kami biasa datang ke sini setiap musim panas."],["1:26:42","The lake keeps secrets.","Danau ini menyimpan rahasia."],["1:27:36","And what did it say?","Dan apa yang dikatakannya?"],["1:27:46","It told me to wait for you.","Itu menyuruhku untuk menunggumu."],["1:27:56","We should go home now.","Kita harus pulang sekarang."],["1:28:06","Just one more minute.","Hanya satu menit lagi."]];
+ const kotak=$("#bioskop"),sub=$(".subtitle",kotak),naskah=$(".naskah",kotak),main=$("#main"),tombol=$$(".pilih button",kotak);let n=0,bahasa=1,jam,terlihat=false,jalan=!tenang,pernah=false;
+ naskah.replaceChildren(...baris.map(([j],i)=>{const li=document.createElement("li"),t=document.createElement("time"),s=document.createElement("span");t.textContent=j;s.style.setProperty("--i",i);li.append(t,s);return li}));
+ const isi=()=>$$("span",naskah).forEach((s,i)=>s.textContent=baris[i][bahasa]);
+ function tampil(){tulis(sub,baris[n][bahasa]);sub.lang=bahasa==1?"en":"id";$$("li",naskah).forEach((l,i)=>l.classList.toggle("kini",i==n));$(".alur i",kotak).style.setProperty("--p",(n+1)/baris.length)}
+ function ganti(b){bahasa=b;pernah=true;tombol.forEach((t,i)=>t.setAttribute("aria-pressed",i+1==b));naskah.classList.add("ganti");setTimeout(()=>{isi();naskah.classList.remove("ganti")},tenang?0:380);tampil();atur()}
+ function atur(){clearInterval(jam);if(jalan&&terlihat)jam=setInterval(()=>{if(!pernah&&n==1){ganti(2);return}n=(n+1)%baris.length;tampil()},2600);main.setAttribute("aria-label",jalan?"Jeda contoh":"Putar contoh");$("path",main).setAttribute("d",jalan?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z")}
+ tombol.forEach((t,i)=>t.onclick=()=>ganti(i+1));main.onclick=()=>{jalan=!jalan;atur()};
+ addEventListener("keydown",e=>{if(e.shiftKey&&e.code=="KeyJ"&&terlihat&&!/INPUT/.test(document.activeElement.tagName)){e.preventDefault();ganti(3-bahasa)}});
+ new IntersectionObserver(([e])=>{terlihat=e.isIntersecting;atur()},{threshold:.35}).observe($(".panggung",kotak));isi();tampil();
+}
+{ // demo cari dialog
+ const data=[["kota","Kota Tak Tidur S01E01","16:10","This city never sleeps."],["kota","Kota Tak Tidur S01E03","18:30","I left the city ten years ago."],["kota","Kota Tak Tidur S01E04","19:40","The whole city is watching us."],["kota","Kota Tak Tidur S01E06","22:00","Good morning, city."],["planet","Surat dari Saturnus","10:00","You can see the city lights from here."],["planet","Surat dari Saturnus","18:35","Every letter takes eighty minutes to arrive."],["kota","Kota Tak Tidur S01E05","20:50","Turn off the lights."],["kota","Kota Tak Tidur S01E02","54:45","Meet me on the roof."],["bulan","Danau Bulan","1:26:42","The lake keeps secrets."],["bulan","Danau Bulan","1:27:46","It told me to wait for you."],["senja","Senja di Utara","41:10","Begitu mataharinya hilang, kita jalan lagi."],["senja","Senja di Utara","41:45","Pelan-pelan saja."]];
+ const kotak=$("#cari"),q=$("input",kotak),hasil=$(".hasil",kotak),sub=$(".subtitle",kotak);let kini=data[0];
+ function putar(d){kini=d;$$(".panggung>img",kotak).forEach(i=>i.classList.toggle("tampak",i.dataset.a==d[0]));$(".judul",kotak).textContent=d[1]+", "+d[2];tulis(sub,d[3]);$$("button",hasil).forEach(b=>b.setAttribute("aria-current",b.d==d))}
+ function cari(){const k=q.value.trim().toLowerCase(),l=data.filter(d=>d[3].toLowerCase().includes(k));hasil.replaceChildren(...l.map(d=>{const li=document.createElement("li"),b=document.createElement("button"),i=k?d[3].toLowerCase().indexOf(k):-1,s=document.createElement("small");b.type="button";b.d=d;
+  if(i<0)b.append(d[3]);else{const m=document.createElement("mark");m.textContent=d[3].slice(i,i+k.length);b.append(d[3].slice(0,i),m,d[3].slice(i+k.length))}s.textContent=d[1]+", "+d[2];b.append(s);b.setAttribute("aria-current",d==kini);b.onclick=()=>putar(d);li.append(b);return li}));
+  if(!l.length){const li=document.createElement("li");li.className="kosong";li.textContent="Tidak ada di contoh ini. Coba salah satu kata di atas.";hasil.append(li)}$("#jumlah").textContent=l.length+" baris cocok"}
+ q.oninput=cari;$$(".saran button",kotak).forEach(b=>b.onclick=()=>{q.value=b.textContent;cari();hasil.scrollTop=0;const p=$("button",hasil);if(p)putar(p.d)});cari();putar(kini);
+}
+$(".pendek").addEventListener("click",e=>{if(e.target.closest("a"))$(".pendek").open=false});addEventListener("click",e=>{if(!e.target.closest(".pendek"))$(".pendek").open=false});addEventListener("keydown",e=>{if(e.key=="Escape")$(".pendek").open=false});
+{ // tombol unduh menyesuaikan perangkatnya
+ const a=navigator.userAgent,hp=/Android|iPhone|iPad|Mobile/.test(a)||(/Mac/.test(a)&&navigator.maxTouchPoints>1),linux=/Linux/.test(a)&&!hp,u=$("#utama"),l=$("#lain");
+ if(linux){[u.href,l.href]=[l.href,u.href];[u.textContent,l.textContent]=[l.textContent,u.textContent]}
+ if(hp){document.documentElement.classList.add("hp");u.textContent="Kirim ke komputermu";u.href="#unduh";l.textContent="Lihat dulu";l.href="#tampilan"}else if(linux||/Windows/.test(a))$(linux?"#k-linux":"#k-windows").classList.add("cocok");
+ const k=$("#kirim"),alamat=$("link[rel=canonical]").href;k.textContent=navigator.share?"Bagikan tautan":"Salin tautan";k.onclick=async()=>{try{if(navigator.share)await navigator.share({title:"ZENPLAY",url:alamat});else{await navigator.clipboard.writeText(alamat);k.textContent="Tersalin"}}catch(e){if(e.name!="AbortError")k.textContent="Buka "+alamat.replace(/^https:\/\/|\/$/g,"")}};
+}
+
+{ // layar pertama: garis waktunya menggerakkan matahari
+ const film=$(".film"),anim=$(".adegan").getAnimations({subtree:true}),T=8e4,PANJANG=6132,g=$("#waktu"),mainkan=$("#film-main"),sub=$(".subtitle",film),
+  dialog=[[0,"Geser garis waktunya, mataharinya ikut."],[.1,"Begitu mataharinya hilang, kita jalan lagi."],[.24,""],[.34,"Pelan-pelan saja."],[.5,""],[.72,"Sudah pagi. Kita sampai."],[.86,""]];
+ let jalan=!tenang,terlihat=true,baris="",jam;
+ const kini=()=>((anim[0]?.currentTime||0)%T)/T,waktu=d=>{d=Math.round(d);return [d/3600|0,(d/60|0)%60,d%60].map((x,i)=>i?String(x).padStart(2,"0"):x).join(":")};
+ function gambar(p){g.style.setProperty("--p",p);$("#lalu").textContent=waktu(p*PANJANG);$("#sisa").textContent="-"+waktu((1-p)*PANJANG);g.setAttribute("aria-valuetext",waktu(p*PANJANG)+" dari "+waktu(PANJANG));
+  const t=dialog.findLast(d=>d[0]<=p)[1];if(t!=baris){baris=t;tulis(sub,t)}}
+ function ke(p){p=Math.min(.9999,Math.max(0,p));anim.forEach(a=>a.currentTime=p*T);g.value=p*1000;gambar(p)}
+ function atur(){clearInterval(jam);const on=jalan&&terlihat&&!document.hidden;anim.forEach(a=>on?a.play():a.pause());if(on)jam=setInterval(()=>{const p=kini();g.value=p*1000;gambar(p)},250);
+  mainkan.setAttribute("aria-label",jalan?"Jeda":"Putar");$("path",mainkan).setAttribute("d",jalan?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z")}
+ g.oninput=()=>ke(g.value/1000);mainkan.onclick=()=>{jalan=!jalan;atur()};$("#mundur").onclick=()=>ke((kini()+.92)%1);$("#maju").onclick=()=>ke((kini()+.08)%1);
+ const penuh=$("#penuh");if(!document.fullscreenEnabled)penuh.hidden=true;penuh.onclick=()=>document.fullscreenElement?document.exitFullscreen():film.requestFullscreen().catch(()=>{});
+ new IntersectionObserver(([e])=>{terlihat=e.isIntersecting;atur()}).observe(film);document.addEventListener("visibilitychange",atur);ke(.02);atur();
+}
+{ // potret asli: halaman dan mode warna
+ const layar=$(".layar"),ket={utama:"Saat menonton, yang tersisa hanya bilah kecil di bawah. Bilah itu menghilang sendiri begitu tetikusnya diam.",daftar:"Daftar putar di samping, lengkap dengan pencarian dan durasi tiap file. Filmnya tetap berjalan.",teks:"Geser waktu dan ukuran subtitle, terjemahkan, cari online, atau sunting teksnya dari satu panel.",suara:"Penguat suara, geser waktu, dan equalizer sepuluh pita. Hasilnya langsung terdengar.",awal:"Film terakhir menunggu di layar awal, lengkap dengan menit terakhirnya."};
+ let a="utama",m="gelap";
+ function tampil(){const id=a+"-"+m;let p=$(`[data-id="${id}"]`,layar);
+  if(!p){p=$("picture",layar).cloneNode(true);p.dataset.id=id;p.classList.remove("tampak");const n="gambar/layar-"+id,i=$("img",p);$("source",p).srcset=n+"-hp.webp";i.srcset=`${n}-960.webp 960w, ${n}.webp 1920w`;i.src=n+".webp";i.removeAttribute("loading");layar.append(p)}
+  const i=$("img",p);i.loading="eager";i.alt="ZENPLAY, "+$(`[data-a="${a}"]`).textContent.toLowerCase()+", mode "+m;$("#jelas").textContent=ket[a];
+  (i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(id==a+"-"+m)$$("picture",layar).forEach(x=>x.classList.toggle("tampak",x==p))});
+  $$("#tampilan [data-a]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.a==a));$$("#tampilan [data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m))}
+ $$("#tampilan [data-a]").forEach(b=>b.onclick=()=>{a=b.dataset.a;tampil()});$$("#tampilan [data-m]").forEach(b=>b.onclick=()=>{m=b.dataset.m;tampil()});
+}
+{ // ubin yang bisa dicoba
+ const s=$(".saklar");s.onclick=()=>{const on=s.getAttribute("aria-pressed")!="true";s.setAttribute("aria-pressed",on);$(".hangat").classList.toggle("nyala",on)};
+ const pita=$$(".pita i"),nilai=[[0,0,0,0,0,0,0,0,0,0],[-.6,-.35,-.1,.2,.5,.55,.25,0,-.15,-.3]],t=$$(".suara-ubin .pilih button"),eq=n=>{pita.forEach((p,i)=>p.style.setProperty("--g",nilai[n][i]));t.forEach((b,i)=>b.setAttribute("aria-pressed",i==n))};t.forEach((b,i)=>b.onclick=()=>eq(i));
+ const l=$(".lewat"),i=$(".lompatan .alur i");let k;l.onclick=()=>{i.style.setProperty("--p",.34);l.textContent="Langsung ke ceritanya";clearTimeout(k);k=setTimeout(()=>{i.style.setProperty("--p",.05);l.textContent="Lewati pembuka"},2600)};
+}
+{ // keyboard
+ const F={q:"Pas, penuhi, atau rentangkan layar",w:"Jendela mini",e:"Equalizer aktif atau mati",r:"Putar gambar 90 derajat",t:"Tandai posisi ini",y:"Ulang baris subtitle ini",u:"Ulang bagian A sampai B",i:"Tetapkan titik A",o:"Tetapkan titik B",p:"File sebelumnya",a:"Ganti jalur audio",s:"Simpan tangkapan layar",d:"Arti kata di subtitle",f:"Layar penuh",g:"Dialog lebih jelas",h:"Acak urutan",j:"Paskan subtitle dengan suara",k:"Lewati pembuka atau penutup",l:"Ganti mode ulang",z:"Subtitle lebih cepat 0,1 detik",x:"Subtitle lebih lambat 0,1 detik",c:"Ganti rasio gambar",v:"Tampilkan atau sembunyikan subtitle",b:"Ganti jalur subtitle",n:"File berikutnya",m:"Bisukan"," ":"Putar atau jeda"},
+  S={j:"Terjemahkan subtitle ke Indonesia",d:"Latihan kosakata",m:"Mode malam",s:"Tangkapan layar tanpa subtitle",w:"Selalu di atas jendela lain",n:"Baris subtitle berikutnya",p:"Baris subtitle sebelumnya",z:"Audio lebih cepat 0,1 detik",x:"Audio lebih lambat 0,1 detik",u:"Hapus titik A dan B",i:"Titik A lebih awal 0,1 detik",o:"Titik B lebih awal 0,1 detik"};
+ const papan=$(".papan"),shift=$(".shift",papan),tuts=$$("[data-k]",papan);let kunci=false,ada=false;
+ function tekan(k,s){const t=(s?S:F)[k];if(!t)return;$("#fungsi").textContent=t;$("#kunci").textContent=(s?"Shift+":"")+(k==" "?"Spasi":k.toUpperCase());tuts.forEach(b=>b.classList.toggle("kini",b.dataset.k==k))}
+ function lapisan(on){kunci=on;shift.setAttribute("aria-pressed",on);tuts.forEach(b=>{b.disabled=on&&!S[b.dataset.k];b.style.opacity=b.disabled?.35:""})}
+ tuts.forEach(b=>b.onclick=()=>tekan(b.dataset.k,kunci));shift.onclick=()=>{lapisan(!kunci);if(kunci)tekan("j",true)};
+ new IntersectionObserver(([e])=>ada=e.isIntersecting,{threshold:.5}).observe(papan);
+ addEventListener("keydown",e=>{if(!ada||e.ctrlKey||e.metaKey||e.altKey||/INPUT/.test(document.activeElement.tagName))return;if(e.key=="Shift")lapisan(true);else if(e.key!=" ")tekan(e.key.toLowerCase(),e.shiftKey)});
+ addEventListener("keyup",e=>{if(ada&&e.key=="Shift")lapisan(false)});
+}
+</script>
+</body>
+</html>
