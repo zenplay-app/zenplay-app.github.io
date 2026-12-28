@@ -141,7 +141,7 @@ nav a{color:#dcd8f5;text-decoration:none;font-size:.95rem;padding:.7rem 0}nav a:
 .lewat{align-self:flex-end;min-height:46px;padding:0 1.2rem;border-radius:1.6rem;background:#fff;color:var(--tinta);font-weight:680;margin-bottom:.7rem;transition:transform .2s var(--halus)}.lewat:active{transform:scale(.95)}
 .ubin p+.seri,.ubin p+.lewat{margin-top:auto}.ubin:has(.seri) p{padding-bottom:1.3rem}.seri{list-style:none;margin:0;padding:.3rem 1rem;background:#0f0d2a;border-radius:1.1rem}.seri li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;padding:.7rem 0;border-top:1px solid var(--garis);font-weight:600;font-size:.96rem}.seri li:first-child{border:0}.seri small{color:var(--pudar);font-weight:400;font-size:.88rem}.seri i{grid-column:1/-1;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ungu) calc(var(--n)*100%),#ffffff2b 0)}
 .format{display:flex;flex-wrap:wrap;gap:.1em .55em;margin-top:1.2rem;font:680 clamp(1.7rem,4.5vw,3.7rem)/1.12 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;color:var(--ungu)}.format span:nth-child(3n+2){color:var(--persik)}.format span:nth-child(3n){color:#fff}
-.ubin.ringkas{min-height:0}
+.ubin.ringkas,.ubin.ringkas3{min-height:0}
 
 /* keyboard */
 .papan{max-width:58rem;margin-inline:auto;background:#1b1745;border:1px solid var(--garis);border-radius:clamp(18px,2.4vw,34px);padding:clamp(8px,1.8vw,24px);touch-action:manipulation}
@@ -190,7 +190,7 @@ footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area
 @media(max-width:1180px){header .lebar>.buka-menu kbd{display:none}}
 @media(max-width:1000px){header .lebar>.buka-menu{display:none}
  .bioskop{grid-template-columns:minmax(0,1fr)}.naskah{display:grid;grid-template-columns:1fr 1fr}.cari{grid-template-columns:minmax(0,1fr)}.cari .panggung{order:0;aspect-ratio:16/10;min-height:0}.hasil{height:15.5rem}
- .ubin,.ubin.stg{grid-column:span 3}.ubin.lbr{grid-column:1/-1}.ubin.ringkas{grid-column:1/-1}
+ .ubin,.ubin.stg{grid-column:span 3}.ubin.lbr{grid-column:1/-1}.ubin.ringkas{grid-column:1/-1}.ubin.ringkas3{grid-column:1/-1}
  .juara{grid-template-columns:auto minmax(0,1fr)}.juara p{grid-column:1/-1}
 }
 @media(max-width:820px){.panjang{display:none}.pendek{display:block}.tj{grid-template-columns:minmax(0,1fr)}}
@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area
  .atas-papan{grid-template-columns:minmax(0,1fr)}.atas-papan .tulis{min-height:4.2rem;padding:0 .4rem}.adu .tombol{width:100%}.butuh button{padding:0 1rem;font-size:.95rem}.putusan{font-size:1.08rem;min-height:5em}
  .atur .pilih{width:100%}.atur .pilih button{flex:1 1 auto;padding:0 .3rem;font-size:.9rem}.layar{aspect-ratio:810/960}
  .bioskop .panggung{aspect-ratio:4/5}.kendali{flex-wrap:wrap;margin:.6rem}.kendali .pilih{flex:1 0 100%;order:3}.kendali .pilih button{flex:1}
- .ubin,.ubin.stg,.ubin.lbr{grid-column:1/-1;min-height:18rem}.ubin.ringkas,.ubin.pnh{min-height:0}.kata-ubin{min-height:27rem!important}
+ .ubin,.ubin.stg,.ubin.lbr{grid-column:1/-1;min-height:18rem}.ubin.ringkas,.ubin.ringkas3,.ubin.pnh{min-height:0}.kata-ubin{min-height:27rem!important}
  .papan{margin-inline:calc(var(--tepi)*-.5)}.deret{gap:4px}.tuts.shift{flex-basis:4.4rem}
  thead{position:absolute;display:block;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody tr{display:block;padding:1rem 0;border-bottom:1px solid var(--garis)}tbody th,td{display:block;width:auto;border:0;padding:.2rem 0}td{padding-left:6.4rem;position:relative}td::before{content:attr(data-l);position:absolute;left:0;color:var(--pudar)}
  .batang{grid-template-columns:5rem minmax(0,1fr)}.kirim .tombol,.kartu .tombol{width:100%}
@@ -250,7 +250,7 @@ footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area
   <h1>The film comes first.</h1>
   <p>A light video player for Windows and Linux. It can turn English subtitles into Indonesian without the internet.</p>
   <div class="ajakan"><a class="tombol" id="utama" href="https://github.com/AuraXaviera/ZENPLAY/releases/latest/download/ZENPLAY-Pemasang.exe">Download for Windows</a><a class="tombol sepi" id="lain" href="https://github.com/AuraXaviera/ZENPLAY/releases/latest/download/ZENPLAY-Linux.zip">Download for Linux</a></div>
-  <p class="catatan">Version 0.6.1. Free, no ads, no account.</p>
+  <p class="catatan">Version 0.7.0. Free, no ads, no account.</p>
  </div>
  <div class="putar lebar">
   <div class="subtitle" aria-hidden="true">Drag the sun, or move the timeline.</div>
@@ -278,6 +278,7 @@ footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area
   <ol class="naskah"></ol>
  </div>
  <p class="catat">The Indonesian lines above are ZENPLAY's own output. A subtitle file of 1,500 lines takes about 6 seconds on a Core i5-10500, and a whole folder can be done at once. Machine translation still sounds odd at times, mostly in long sentences and wordplay.</p>
+ <p class="catat">Japanese, Korean and Chinese subtitles can become Indonesian or English too. Their data is downloaded once, when you ask for it, about 38 MB per language, and after that no internet is needed.</p>
 </div></section>
 
 <section class="biasa"><div class="bagian lebar">
@@ -290,7 +291,7 @@ footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area
 </div></section>
 
 <section class="dalam" id="fitur"><div class="bagian lebar">
- <div class="kepala muncul"><h2>Small things that make you stay</h2><p>You can try almost every box here.</p></div>
+ <div class="kepala muncul"><h2>Small things that make you stay</h2><p>Some of these boxes can be tried right here.</p></div>
  <div class="petak">
   <article class="ubin lbr gbr kata-ubin muncul"><div class="latar"><img src="../gambar/bulan.webp" loading="lazy" width="1600" height="900" alt=""></div><h3>Learn a language while you watch</h3><p>Touch a word to see its meaning, save it, then practise. In the app press <kbd>D</kbd>, using a dictionary you add yourself.</p>
    <div class="kartu-kata bawah"><div class="kalimat" lang="en"></div><div class="arti" aria-live="polite"></div><div class="aksi"><button type="button" id="simpan">Save word</button><button type="button" id="kalimat-lain">Another line</button><button type="button" id="latih" disabled>Practise <b>0</b></button></div></div></article>
@@ -302,8 +303,12 @@ footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area
   <article class="ubin gbr lompatan muncul" style="--dari:#171238f0"><div class="latar"><img src="../gambar/kota.webp" loading="lazy" width="1600" height="900" alt=""></div><h3>Skip intro</h3><p>It recognises the song that repeats in every episode.</p><button class="lewat" type="button">Skip intro</button><div class="bilah" aria-hidden="true"><div class="alur"><i style="--p:.05"></i></div></div></article>
   <article class="ubin stg muncul"><h3>Pick up where you left off</h3><p>The series library recognises episodes from their file names, and remembers how far you watched.</p><ul class="seri"><li>Kota Tak Tidur, episode 2<small>55:00 of 1:42:12</small><i style="--n:0.54"></i></li><li>Surat dari Saturnus<small>18:50 of 1:42:12</small><i style="--n:0.18"></i></li><li>Danau Bulan<small>1:26:50 of 1:42:12</small><i style="--n:0.85"></i></li></ul></article>
   <article class="ubin stg muncul" style="background:#14306b"><h3>Take it to another computer</h3><p>Your last position travels through your own shared folder, with no account. There is also a portable version for USB drives.</p><div class="bawah"><h3>Moving from PotPlayer</h3><p>Your old playlists and bookmarks open here.</p></div></article>
+  <article class="ubin ringkas3 muncul"><h3>Play on TV</h3><p>Right-click, pick your TV, and the film carries on there while ZENPLAY becomes the remote. For Chromecast, Google TV, Android TV, and TVs that support DLNA.</p></article>
+  <article class="ubin ringkas3 muncul"><h3>Save clips, convert files</h3><p>Press <kbd>Ctrl+B</kbd> to save a part as MP4, GIF, or sound only. The original file is never touched.</p></article>
+  <article class="ubin ringkas3 muncul"><h3>DVD, Blu-ray and audio CD</h3><p>From a disc, an ISO or its folder, straight to the main film. Locked discs are not opened.</p></article>
   <article class="ubin pnh muncul"><h3>Almost every format just plays, up to 8K</h3><div class="format"><span>MKV</span><span>MP4</span><span>HEVC</span><span>AV1</span><span>VP9</span><span>HDR10</span><span>Dolby Vision</span><span>AVS3</span><span>EVC</span><span>ProRes</span><span>FLAC</span><span>Opus</span></div></article>
  </div>
+ <p class="catat">We have only tested "Play on TV" and disc playback with simulated TVs and discs, not real ones yet. If something looks wrong on yours, <a href="https://github.com/AuraXaviera/ZENPLAY/issues">report it here</a>.</p>
 </div></section>
 
 <section class="bagian lebar" id="tombol">
@@ -326,7 +331,7 @@ footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area
 <section class="dalam"><div class="bagian lebar" id="pilih">
  <div class="kepala muncul"><h2>Pick what suits you</h2><p>Mark what you need. The answer is not always ZENPLAY.</p></div>
  <div class="butuh" role="group" aria-label="Needs"><button type="button" data-b="linux" aria-pressed="false">I use Linux</button><button type="button" data-b="hp" aria-pressed="false">Also on Mac or phone</button><button type="button" data-b="terjemah" aria-pressed="false">Subtitles to Indonesian, offline</button><button type="button" data-b="terbuka" aria-pressed="false">Open source</button><button type="button" data-b="bahasa" aria-pressed="false">Many languages</button><button type="button" data-b="skin" aria-pressed="false">Skins and add-ons</button></div><p class="putusan" role="status"></p>
- <table><thead><tr><td></td><th scope="col">ZENPLAY</th><th scope="col">PotPlayer</th><th scope="col">VLC</th></tr></thead><tbody><tr data-b="" data-n=""><th scope="row">Price</th><td data-l="ZENPLAY">Free</td><td data-l="PotPlayer">Free</td><td data-l="VLC">Free</td></tr><tr data-b="windows" data-n="222"><th scope="row">Windows</th><td data-l="ZENPLAY">Yes, 10 and 11</td><td data-l="PotPlayer">Yes</td><td data-l="VLC">Yes</td></tr><tr data-b="linux" data-n="202"><th scope="row">Linux</th><td data-l="ZENPLAY">Yes, Ubuntu 26.04</td><td data-l="PotPlayer">No</td><td data-l="VLC">Yes, many distros</td></tr><tr data-b="hp" data-n="002"><th scope="row">Mac, Android, iOS</th><td data-l="ZENPLAY">No</td><td data-l="PotPlayer">No</td><td data-l="VLC">Yes</td></tr><tr data-b="terbuka" data-n="202"><th scope="row">Open source licence</th><td data-l="ZENPLAY">Yes, GPL-3.0</td><td data-l="PotPlayer">No</td><td data-l="VLC">Yes</td></tr><tr data-b="terjemah" data-n="210"><th scope="row">Subtitle translation</th><td data-l="ZENPLAY">English to Indonesian, included, works offline</td><td data-l="PotPlayer">Many languages, through online services or a model you install yourself</td><td data-l="VLC">Still in development</td></tr><tr data-b="bahasa" data-n="122"><th scope="row">Interface languages</th><td data-l="ZENPLAY">Indonesian and English</td><td data-l="PotPlayer">Many</td><td data-l="VLC">Many</td></tr><tr data-b="skin" data-n="022"><th scope="row">Skins and add-ons</th><td data-l="ZENPLAY">None</td><td data-l="PotPlayer">Many</td><td data-l="VLC">Many</td></tr></tbody></table>
+ <table><thead><tr><td></td><th scope="col">ZENPLAY</th><th scope="col">PotPlayer</th><th scope="col">VLC</th></tr></thead><tbody><tr data-b="" data-n=""><th scope="row">Price</th><td data-l="ZENPLAY">Free</td><td data-l="PotPlayer">Free</td><td data-l="VLC">Free</td></tr><tr data-b="windows" data-n="222"><th scope="row">Windows</th><td data-l="ZENPLAY">Yes, 10 and 11</td><td data-l="PotPlayer">Yes</td><td data-l="VLC">Yes</td></tr><tr data-b="linux" data-n="202"><th scope="row">Linux</th><td data-l="ZENPLAY">Yes, Ubuntu 26.04</td><td data-l="PotPlayer">No</td><td data-l="VLC">Yes, many distros</td></tr><tr data-b="hp" data-n="002"><th scope="row">Mac, Android, iOS</th><td data-l="ZENPLAY">No</td><td data-l="PotPlayer">No</td><td data-l="VLC">Yes</td></tr><tr data-b="terbuka" data-n="202"><th scope="row">Open source licence</th><td data-l="ZENPLAY">Yes, GPL-3.0</td><td data-l="PotPlayer">No</td><td data-l="VLC">Yes</td></tr><tr data-b="terjemah" data-n="210"><th scope="row">Subtitle translation</th><td data-l="ZENPLAY">English to Indonesian, included, works offline. Japanese, Korean and Chinese once their data is downloaded</td><td data-l="PotPlayer">Many languages, through online services or a model you install yourself</td><td data-l="VLC">Still in development</td></tr><tr data-b="bahasa" data-n="122"><th scope="row">Interface languages</th><td data-l="ZENPLAY">Eight</td><td data-l="PotPlayer">Many</td><td data-l="VLC">Many</td></tr><tr data-b="skin" data-n="022"><th scope="row">Skins and add-ons</th><td data-l="ZENPLAY">None</td><td data-l="PotPlayer">Many</td><td data-l="VLC">Many</td></tr></tbody></table>
  <p class="catat">As of December 2026. PotPlayer and VLC belong to their respective makers and are not connected to ZENPLAY.</p>
 </div></section>
 
@@ -343,10 +348,10 @@ footer{border-top:1px solid var(--garis);padding:2.4rem 0 max(3rem,env(safe-area
 <section class="bagian lebar tj" id="tanya">
  <h2>Questions</h2><div>
  <details class="tanya"><summary>Why does Windows warn me during installation?</summary><p>The installer does not carry a paid digital signature yet, so Windows does not know its maker. If you downloaded it from this page, choose "More info", then "Run anyway". The SHA-256 of every file is on the releases page if you want to compare.</p></details>
- <details class="tanya"><summary>Does ZENPLAY send any data?</summary><p>There are no ads, and no usage data is sent. The internet is used only when you ask for it, such as opening a video address, searching for subtitles, or checking for a new version.</p></details>
+ <details class="tanya"><summary>Does ZENPLAY send any data?</summary><p>There are no ads, and no usage data is sent. The internet is used only when you ask for it, such as opening a video address, searching for subtitles, or checking for a new version. Films you play on a TV go straight there over your own network.</p></details>
  <details class="tanya"><summary>How do I update it?</summary><p>Open Settings with <kbd>F5</kbd>, then About, and press "Check" on the Updates row. If there is a new version, the button opens its download page.</p></details>
  <details class="tanya"><summary>Is it free?</summary><p>Yes. ZENPLAY is free software under GPL-3.0. The source code comes inside every package.</p></details>
- <details class="tanya"><summary>Which languages does it have?</summary><p>The interface comes in Indonesian and English, and you can switch in Settings. Subtitle translation currently goes from English to Indonesian only.</p></details>
+ <details class="tanya"><summary>Which languages does it have?</summary><p>The interface comes in eight languages: Indonesian, English, Malay, Spanish, Portuguese, Japanese, Korean and Chinese. The last six were translated with the help of a machine, so please report anything that sounds odd. Subtitles can be translated from English to Indonesian, and from Japanese, Korean or Chinese to Indonesian or English.</p></details>
  <details class="tanya"><summary>Is there a Mac or phone version?</summary><p>Not yet. For now it is Windows and Ubuntu only.</p></details>
 </div></section>
 </main>
